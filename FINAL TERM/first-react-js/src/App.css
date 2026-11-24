@@ -1,0 +1,64 @@
+
+.container {
+  text-align: center;
+  padding: 50px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  font-size: 40px;
+  color: white;
+}
+
+h2 {
+  color: lightgray;
+}
+
+a {
+  background-color: white;
+  color: black;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.hello-box {
+  background-color: royalblue;
+  color: white;
+  padding: 25px;
+  margin: 40px auto;
+  max-width: 400px;
+  border-radius: 15px;
+}
+
+.hello-box h2 {
+  color: white;
+}
+
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.box {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+}
+
+.red {
+  background-color: red;
+}
+
+.green {
+  background-color: green;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.yellow {
+  background-color: yellow;
+}
