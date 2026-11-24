@@ -1,29 +1,38 @@
-
 import './App.css';
+import profilePhoto from './assets/mishal.png';
 
 function App() {
   return (
     <div className="container">
+      <div className="card">
 
-      <h1>Mishal</h1>
-      <h2>CSE Student</h2>
+        <img
+          src={profilePhoto}
+          alt="Mishal"
+          className="avatar"
+        />
 
-      <a href="https://github.com/mishalweb" target="_blank">
-        My GitHub
-      </a>
+        <h1>Mishal</h1>
 
-      <div className="hello-box">
-        <h2>Hello from Mishal!</h2>
-        <p>Welcome to my first React project.</p>
+        <p>CSE Student</p>
+
+        <div className="hello-box">
+          Hello from Mishal 👋
+        </div>
+
+        <a
+          href="https://github.com/mishalweb"
+          target="_blank"
+          rel="noreferrer"
+        >
+          My GitHub
+        </a>
+
+        <p className="university">
+          American International University-Bangladesh
+        </p>
+
       </div>
-
-      <div className="colors">
-        <div className="box red"></div>
-        <div className="box green"></div>
-        <div className="box blue"></div>
-        <div className="box yellow"></div>
-      </div>
-
     </div>
   );
 }
