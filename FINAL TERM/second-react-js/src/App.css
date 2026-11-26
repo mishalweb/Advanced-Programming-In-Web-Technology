@@ -3,41 +3,132 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #0f172a;
+  padding: 20px;
+  transition: 0.3s;
 }
+
+/* Dark Mode */
+
+.dark {
+  background-color: #0f172a;
+  color: white;
+}
+
+.dark .card {
+  background-color: #1e293b;
+}
+
+/* Light Mode */
+
+.light {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.light .card {
+  background-color: white;
+}
+
+/* Main Card */
 
 .card {
-  background-color: #1e293b;
-  color: white;
-  padding: 40px;
-  width: 400px;
+  width: 420px;
+  max-width: 100%;
+  padding: 35px;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 10px 30px black;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
 }
 
-.card h1 {
-  font-size: 28px;
-}
+/* Header */
 
-.card h2 {
-  font-size: 70px;
-  margin: 30px 0;
-}
-
-.buttons {
+.header {
   display: flex;
-  justify-content: center;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #94a3b8;
 }
+
+.theme-button {
+  background-color: #475569;
+  padding: 10px;
+  font-size: 18px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-top: 25px;
+}
+
+/* Counter */
+
+h2 {
+  font-size: 85px;
+  margin: 25px 0 5px;
+}
+
+.zero {
+  color: #94a3b8;
+}
+
+.even {
+  color: #22c55e;
+}
+
+.odd {
+  color: #f59e0b;
+}
+
+.number-type {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
 
 button {
-  padding: 12px 18px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  padding: 12px 20px;
   color: white;
   font-size: 16px;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* Step Buttons */
+
+.step-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0 25px;
+}
+
+.step-buttons button {
+  flex: 1;
+  background-color: #475569;
+}
+
+.step-buttons .active {
+  background-color: #6366f1;
+}
+
+/* Counter Buttons */
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  flex: 1;
 }
 
 .decrease {
@@ -45,19 +136,64 @@ button {
 }
 
 .reset {
-  background-color: #475569;
+  background-color: #64748b;
 }
 
 .increase {
   background-color: #16a34a;
 }
 
-button:hover {
-  opacity: 0.8;
+/* Counter History */
+
+.history {
+  border-top: 1px solid #64748b;
+  margin-top: 30px;
+  padding-top: 15px;
 }
+
+.history h3 {
+  font-size: 16px;
+}
+
+.history p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.history-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.history-list span {
+  background-color: #475569;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+/* Footer */
 
 .footer {
   color: #94a3b8;
   font-size: 12px;
   margin-top: 30px;
+}
+
+/* GitHub Link */
+
+.github {
+  display: block;
+  background-color: #6366f1;
+  color: white;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.github:hover {
+  background-color: #4f46e5;
 }
