@@ -47,7 +47,7 @@ const students: Student[] = [
 
     {
         name: "Mishal",
-        id: "24-55979-2",
+        id: "24-55979-1",
         avatar: mishal,
         gpa: 3.63,
         major: "Software Engineering",
