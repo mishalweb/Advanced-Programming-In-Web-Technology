@@ -1,11 +1,13 @@
 :root {
-    --primary-color: #4f46e5;
-    --secondary-color: #6366f1;
-    --background-color: #f4f6fb;
+    --primary-color: #1e3a8a;
+    --secondary-color: #2563eb;
+    --background-color: #f8fafc;
     --card-color: #ffffff;
-    --text-color: #1e293b;
+    --text-color: #0f172a;
     --muted-color: #64748b;
     --border-color: #e2e8f0;
+    --course-background: #dbeafe;
+    --course-text: #1e40af;
     --font-small: 14px;
     --font-large: 28px;
     --spacing: 20px;

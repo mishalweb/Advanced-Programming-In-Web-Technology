@@ -1,3 +1,7 @@
+import nourin from './assets/students/nourin.png'
+import surovy from './assets/students/surovy.png'
+import maisha from './assets/students/maisha.png'
+import mishal from './assets/students/mishal.png'
 import DashboardHeader from './DashboardHeader'
 import StudentCard from './StudentCard'
 import StatBadge from './StatBadge'
@@ -15,39 +19,39 @@ interface Student {
 const students: Student[] = [
 
     {
-        name: "Mishal",
-        id: "1001",
-        avatar: "M",
-        gpa: 3.85,
-        major: "Software Engineering",
-        courses: ["APWT", "NLP", "OS"]
-    },
-
-    {
-        name: "Student Two",
-        id: "1002",
-        avatar: "S",
-        gpa: 3.75,
-        major: "Computer Science",
-        courses: ["AI", "CN", "APWT"]
-    },
-
-    {
-        name: "Student Three",
-        id: "1003",
-        avatar: "T",
+        name: "Arnisha Ahmed Nourin",
+        id: "23-52532-2",
+        avatar: nourin,
         gpa: 3.90,
         major: "Software Engineering",
-        courses: ["SRE", "SQAT", "APWT"]
+        courses: ["APWT", "CVPR", "SQAT", "BC", "EE"]
     },
 
     {
-        name: "Student Four",
-        id: "1004",
-        avatar: "F",
-        gpa: 3.60,
-        major: "Information Systems",
-        courses: ["DBMS", "CN", "OS"]
+        name: "Israt Jahan Surovy",
+        id: "23-54972-3",
+        avatar: surovy,
+        gpa: 3.87,
+        major: "Software Engineering",
+        courses: ["APWT", "COA", "NLP", "OS", "SADP"]
+    },
+
+    {
+        name: "Maisha Mahjabin",
+        id: "23-54978-3",
+        avatar: maisha,
+        gpa: 3.77,
+        major: "Software Engineering",
+        courses: ["APWT", "COA", "NLP", "OS", "SQAT"]
+    },
+
+    {
+        name: "Mishal",
+        id: "24-55979-2",
+        avatar: mishal,
+        gpa: 3.63,
+        major: "Software Engineering",
+        courses: ["APWT", "Chemistry", "CN", "NLP", "OS"]
     }
 
 ]
@@ -85,7 +89,7 @@ function App() {
                     />
 
                     <StatBadge
-                        label="Average GPA"
+                        label="Average CGPA"
                         value={averageGPA.toFixed(2)}
                     />
 

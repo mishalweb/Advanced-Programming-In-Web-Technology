@@ -25,8 +25,8 @@ export default function StudentCard({
         <div className="studentCard">
 
             <div className="studentAvatar">
-                {avatar}
-            </div>
+    <img src={avatar} alt={name} />
+</div>
 
             <h2>{name}</h2>
 
@@ -35,7 +35,7 @@ export default function StudentCard({
             <p>Major: {major}</p>
 
             <StatBadge
-                label="GPA"
+                label="CGPA"
                 value={gpa.toFixed(2)}
             />
 
@@ -45,10 +45,10 @@ export default function StudentCard({
 
                 {courses.map((course, index) => (
                     <CourseTag
-                        key={index}
-                        courseName={course}
-                        color="#e0e7ff"
-                    />
+    key={index}
+    courseName={course}
+    color="var(--course-background)"
+/>
                 ))}
 
             </div>
