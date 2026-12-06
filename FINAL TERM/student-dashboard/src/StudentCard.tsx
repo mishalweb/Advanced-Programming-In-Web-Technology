@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import PropTypes from 'prop-types'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
@@ -9,7 +10,12 @@ interface StudentCardProps {
     avatar: string,
     gpa: number,
     major: string,
-    courses: string[]
+    courses: string[],
+    isFavorite: boolean,
+    onFavoriteChange: (
+        id: string,
+        favorite: boolean
+    ) => void
 }
 
 export default function StudentCard({
@@ -18,15 +24,52 @@ export default function StudentCard({
     avatar,
     gpa,
     major,
-    courses
+    courses,
+    isFavorite,
+    onFavoriteChange
 }: StudentCardProps) {
+
+    const [favorite, setFavorite] =
+        useState(isFavorite)
+
+    function toggleFavorite() {
+
+        const newFavorite = !favorite
+
+        setFavorite(newFavorite)
+
+        onFavoriteChange(id, newFavorite)
+    }
 
     return (
         <div className="studentCard">
 
+            <button
+                type="button"
+                className={
+                    favorite
+                    ? "favoriteButton selected"
+                    : "favoriteButton"
+                }
+                onClick={toggleFavorite}
+                aria-pressed={favorite}
+                aria-label={
+                    favorite
+                    ? `Remove ${name} from favorites`
+                    : `Add ${name} to favorites`
+                }
+                title={
+                    favorite
+                    ? "Remove from favorites"
+                    : "Add to favorites"
+                }
+            >
+                {favorite ? "♥" : "♡"}
+            </button>
+
             <div className="studentAvatar">
-    <img src={avatar} alt={name} />
-</div>
+                <img src={avatar} alt={name} />
+            </div>
 
             <h2>{name}</h2>
 
@@ -44,11 +87,13 @@ export default function StudentCard({
             <div className="courseList">
 
                 {courses.map((course, index) => (
+
                     <CourseTag
-    key={index}
-    courseName={course}
-    color="var(--course-background)"
-/>
+                        key={index}
+                        courseName={course}
+                        color="var(--course-background)"
+                    />
+
                 ))}
 
             </div>
@@ -63,7 +108,12 @@ StudentCard.propTypes = {
     avatar: PropTypes.string.isRequired,
     gpa: PropTypes.number.isRequired,
     major: PropTypes.string.isRequired,
+
     courses: PropTypes.arrayOf(
         PropTypes.string.isRequired
-    ).isRequired
+    ).isRequired,
+
+    isFavorite: PropTypes.bool.isRequired,
+
+    onFavoriteChange: PropTypes.func.isRequired
 }

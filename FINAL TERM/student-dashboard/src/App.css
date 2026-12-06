@@ -1,9 +1,23 @@
-\/* Dashboard Header */
+/* =========================================
+   APWT STUDENT DASHBOARD
+   VERSION 2.0
+   LAB 01 + LAB 02
+   NAVY BLUE ACADEMIC THEME
+========================================= */
+
+
+/* =========================================
+   LAB 01 — FOUNDATION UI
+========================================= */
+
+
+/* Dashboard Header */
 
 .dashboardHeader {
     background-color: var(--primary-color);
-    color: white;
+    color: #ffffff;
     padding: 30px 5%;
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -12,6 +26,7 @@
 }
 
 .dashboardHeader h1 {
+    color: #ffffff;
     font-size: var(--font-large);
     margin-bottom: 8px;
 }
@@ -23,12 +38,15 @@
 
 .dashboardHeader nav {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: var(--spacing);
 }
 
 .dashboardHeader nav a {
-    color: white;
+    color: #ffffff;
     font-size: var(--font-small);
+    font-weight: 500;
     transition: 0.3s;
 }
 
@@ -36,6 +54,7 @@
     color: #bfdbfe;
     text-decoration: underline;
 }
+
 
 /* Main Dashboard */
 
@@ -45,11 +64,12 @@
     padding: 35px 5%;
 }
 
+
 /* Statistics */
 
 .statistics {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing);
     margin-bottom: 40px;
 }
@@ -72,6 +92,7 @@
     margin-top: 8px;
 }
 
+
 /* Student Directory */
 
 .sectionTitle {
@@ -81,19 +102,23 @@
 
 .studentGrid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacing);
 }
+
 
 /* Student Card */
 
 .studentCard {
+    position: relative;
     background-color: var(--card-color);
     padding: var(--spacing);
+    padding-top: 45px;
     border-radius: var(--border-radius);
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     transition: 0.3s;
+    min-width: 0;
 }
 
 .studentCard:hover {
@@ -102,7 +127,8 @@
     box-shadow: 0 10px 25px rgba(30, 58, 138, 0.12);
 }
 
-/* Student Profile Photo */
+
+/* Student Avatar */
 
 .studentAvatar {
     width: 120px;
@@ -122,6 +148,7 @@
     border-radius: 50%;
     display: block;
 }
+
 
 /* Student Information */
 
@@ -152,6 +179,7 @@
     margin-bottom: 12px;
 }
 
+
 /* Enrolled Courses */
 
 .courseList {
@@ -168,6 +196,7 @@
     color: var(--course-text);
 }
 
+
 /* Footer */
 
 .footer {
@@ -177,53 +206,292 @@
     font-size: var(--font-small);
 }
 
-/* Responsive Design */
 
-@media (max-width: 1100px) {
-    .studentGrid {
-        grid-template-columns: repeat(2, 1fr);
+/* =========================================
+   LAB 02 — STATE, EFFECTS & INTERACTIVITY
+========================================= */
+
+
+/* Favorite Counter in Header */
+
+.favoriteCount {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* Dashboard Controls */
+
+.dashboardControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+
+/* Search Bar */
+
+.searchBar {
+    flex: 1;
+    min-width: 220px;
+}
+
+.searchBar input {
+    width: 100%;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-color);
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.searchBar input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* Sort Controls */
+
+.sortControls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sortControls button {
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sortControls button:hover {
+    background-color: var(--course-background);
+    border-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.sortControls button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+
+/* Student Result Count */
+
+.resultCount {
+    margin-bottom: 20px;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+
+/* Favorite Button */
+
+.favoriteButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    color: #64748b;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.favoriteButton:hover {
+    color: #dc2626;
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    transform: scale(1.08);
+}
+
+.favoriteButton.selected {
+    color: #dc2626;
+    background-color: #fee2e2;
+    border-color: #fecaca;
+}
+
+
+/* Loading Screen */
+
+.loadingContainer {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.loadingContainer h2 {
+    color: var(--primary-color);
+    font-size: 22px;
+}
+
+.loadingContainer p {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+
+/* Loading Spinner */
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--course-background);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
     }
 }
 
+
+/* No Search Results */
+
+.emptyState {
+    background-color: var(--card-color);
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.emptyState h2 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.emptyState p {
+    color: var(--muted-color);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.emptyState button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.emptyState button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Keyboard Accessibility */
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .studentGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .dashboardControls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchBar {
+        min-width: 0;
+    }
+
+    .sortControls {
+        flex-wrap: wrap;
+    }
+
+}
+
 @media (max-width: 600px) {
+
     .studentGrid,
     .statistics {
         grid-template-columns: 1fr;
     }
-}
-.dashboardHeader {
-    background-color: #1e3a8a;
-    color: #ffffff;
-    padding: 30px 5%;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+
+    .sortControls button {
+        flex: 1;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .dashboardHeader nav {
+        flex-wrap: wrap;
+    }
+
+    .favoriteCount {
+        font-size: 12px;
+    }
+
 }
 
-.dashboardHeader h1 {
-    color: #ffffff;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.dashboardHeader p {
-    color: #dbeafe;
-    font-size: 14px;
-}
+    .spinner {
+        animation: none;
+    }
 
-.dashboardHeader nav {
-    display: flex;
-    gap: 20px;
-}
+    .favoriteButton,
+    .studentCard,
+    .sortControls button {
+        transition: none;
+    }
 
-.dashboardHeader nav a {
-    color: #ffffff;
-    font-weight: 500;
-}
-
-.dashboardHeader nav a:hover {
-    color: #bfdbfe;
 }

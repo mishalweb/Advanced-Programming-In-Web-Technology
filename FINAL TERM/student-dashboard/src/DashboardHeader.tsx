@@ -3,12 +3,14 @@ import './App.css'
 
 interface DashboardHeaderProps {
     title: string,
-    tagline: string
+    tagline: string,
+    favoriteCount: number
 }
 
 export default function DashboardHeader({
     title,
-    tagline
+    tagline,
+    favoriteCount
 }: DashboardHeaderProps) {
 
     return (
@@ -20,9 +22,23 @@ export default function DashboardHeader({
             </div>
 
             <nav>
-                <a href="#dashboard">Dashboard</a>
-                <a href="#students">Students</a>
-                <a href="#statistics">Statistics</a>
+
+                <a href="#dashboard">
+                    Dashboard
+                </a>
+
+                <a href="#students">
+                    Students
+                </a>
+
+                <a href="#statistics">
+                    Statistics
+                </a>
+
+                <div className="favoriteCount">
+                    ♥ {favoriteCount} Favorites
+                </div>
+
             </nav>
 
         </header>
@@ -31,5 +47,6 @@ export default function DashboardHeader({
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired
+    tagline: PropTypes.string.isRequired,
+    favoriteCount: PropTypes.number.isRequired
 }
