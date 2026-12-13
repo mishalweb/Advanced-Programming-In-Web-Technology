@@ -1,128 +1,45 @@
-import { useState, useEffect } from 'react'
+import { useContext, useEffect } from 'react'
+import { StudentContext } from './StudentContext'
 
 import DashboardHeader from './DashboardHeader'
 import StudentCard from './StudentCard'
 import StatBadge from './StatBadge'
 import SearchBar from './SearchBar'
 import SortControls from './SortControls'
-import type { SortOption } from './SortControls'
-
-import nourin from './assets/students/nourin.webp'
-import surovy from './assets/students/surovy.webp'
-import maisha from './assets/students/maisha.jpg'
-import mishal from './assets/students/mishal.jpg'
+import AddStudentForm from './AddStudentForm'
 
 import './App.css'
 
-interface Student {
-    name: string,
-    id: string,
-    avatar: string,
-    gpa: number,
-    major: string,
-    courses: string[]
-}
-
-const studentData: Student[] = [
-
-    {
-        name: "Arnisha Ahmed Nourin",
-        id: "23-52532-2",
-        avatar: nourin,
-        gpa: 3.90,
-        major: "Software Engineering",
-        courses: [
-            "APWT", "CVPR", "SQAT", "BC", "EE"
-        ]
-    },
-
-    {
-        name: "Israt Jahan Surovy",
-        id: "23-54972-3",
-        avatar: surovy,
-        gpa: 3.87,
-        major: "Software Engineering",
-        courses: [
-            "APWT", "COA", "NLP", "OS", "SADP"
-        ]
-    },
-
-    {
-        name: "Maisha Mahjabin",
-        id: "23-54978-3",
-        avatar: maisha,
-        gpa: 3.77,
-        major: "Software Engineering",
-        courses: [
-            "APWT", "COA", "NLP", "OS", "SQAT"
-        ]
-    },
-
-    {
-        name: "Mishal",
-        id: "24-55979-2",
-        avatar: mishal,
-        gpa: 3.63,
-        major: "Software Engineering",
-        courses: [
-            "APWT", "Chemistry", "CN", "NLP", "OS"
-        ]
-    }
-
-]
-
 function App() {
 
-    // Task 01: Student and loading state
+    const context = useContext(StudentContext)
 
-    const [students, setStudents] =
-        useState<Student[]>([])
+    if (!context) {
+        throw new Error("StudentProvider is missing")
+    }
 
-    const [loading, setLoading] =
-        useState(true)
+    return <Dashboard />
+}
 
+function Dashboard() {
 
-    // Task 02: Search state
-
-    const [query, setQuery] =
-        useState("")
-
-
-    // Task 03: Favorite state
-
-    const [favorites, setFavorites] =
-        useState<string[]>([])
-
-
-    // Task 05: Sorting state
-
-    const [sortBy, setSortBy] =
-        useState<SortOption>("default")
+    const {
+        students,
+        loading,
+        query,
+        setQuery,
+        sortBy
+    } = useContext(StudentContext)!
 
 
-    // Task 01: Simulated API fetch
-
-    useEffect(() => {
-
-        const timer = setTimeout(() => {
-
-            setStudents(studentData)
-            setLoading(false)
-
-        }, 1500)
-
-        return () => clearTimeout(timer)
-
-    }, [])
-
-
-    // Task 02: Live Search
+    // Live Search
 
     const searchQuery =
         query.trim().toLowerCase()
 
-    const filteredStudents =
-        students.filter((student) =>
+    const filteredStudents = students.filter(
+
+        student =>
 
             student.name.toLowerCase()
                 .includes(searchQuery)
@@ -131,20 +48,17 @@ function App() {
 
             student.major.toLowerCase()
                 .includes(searchQuery)
+    )
 
-        )
 
+    // Sort Students
 
-    // Task 05: Sorting
-
-    const displayedStudents =
-        [...filteredStudents]
+    const displayedStudents = [...filteredStudents]
 
     if (sortBy === "name") {
 
         displayedStudents.sort(
-            (a, b) =>
-                a.name.localeCompare(b.name)
+            (a, b) => a.name.localeCompare(b.name)
         )
 
     }
@@ -154,11 +68,10 @@ function App() {
         displayedStudents.sort(
             (a, b) => b.gpa - a.gpa
         )
-
     }
 
 
-    // Task 04: Dynamic document title
+    // Dynamic Browser Title
 
     useEffect(() => {
 
@@ -173,8 +86,8 @@ function App() {
             document.title =
                 `Dashboard — ${displayedStudents.length} ${
                     displayedStudents.length === 1
-                    ? "Student"
-                    : "Students"
+                        ? "Student"
+                        : "Students"
                 }`
 
         }
@@ -182,64 +95,34 @@ function App() {
     }, [displayedStudents.length, loading])
 
 
-    // Task 03: State lifting
+    // Dashboard Statistics
 
-    function handleFavoriteChange(
-        id: string,
-        favorite: boolean
-    ) {
-
-        setFavorites((previousFavorites) => {
-
-            if (favorite) {
-
-                if (previousFavorites.includes(id)) {
-                    return previousFavorites
-                }
-
-                return [
-                    ...previousFavorites,
-                    id
-                ]
-
-            }
-
-            return previousFavorites.filter(
-                (studentId) => studentId !== id
-            )
-
-        })
-    }
-
-
-    // Dashboard statistics
-
-    const averageGPA =
-        students.length > 0
+    const averageGPA = students.length > 0
 
         ? students.reduce(
-            (total, student) =>
-                total + student.gpa, 0
+            (total, student) => total + student.gpa, 0
         ) / students.length
 
         : 0
 
 
-    const totalCourses =
-        students.reduce(
-            (total, student) =>
-                total + student.courses.length, 0
-        )
+    const totalCourses = students.reduce(
+
+        (total, student) =>
+            total + student.courses.length, 0
+
+    )
 
 
     return (
+
         <>
 
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Manage student academic information"
-                favoriteCount={favorites.length}
             />
+
 
             <main
                 className="dashboard"
@@ -297,15 +180,9 @@ function App() {
 
                             <div className="dashboardControls">
 
-                                <SearchBar
-                                    query={query}
-                                    onSearch={setQuery}
-                                />
+                                <SearchBar />
 
-                                <SortControls
-                                    sortBy={sortBy}
-                                    onSort={setSortBy}
-                                />
+                                <SortControls />
 
                             </div>
 
@@ -325,16 +202,22 @@ function App() {
                                     <h2>No students found</h2>
 
                                     <p>
-                                        Try searching with another
-                                        name or major.
+                                        {students.length === 0
+                                            ? "Register a student to get started."
+                                            : "Try searching with another name or major."
+                                        }
                                     </p>
 
-                                    <button
-                                        type="button"
-                                        onClick={() => setQuery("")}
-                                    >
-                                        Clear Search
-                                    </button>
+                                    {query !== "" && (
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setQuery("")}
+                                        >
+                                            Clear Search
+                                        </button>
+
+                                    )}
 
                                 </div>
 
@@ -342,31 +225,14 @@ function App() {
 
                                 <div className="studentGrid">
 
-                                    {displayedStudents.map(
-                                        (student) => (
+                                    {displayedStudents.map(student => (
 
-                                            <StudentCard
-                                                key={student.id}
-                                                name={student.name}
-                                                id={student.id}
-                                                avatar={student.avatar}
-                                                gpa={student.gpa}
-                                                major={student.major}
-                                                courses={student.courses}
+                                        <StudentCard
+                                            key={student.id}
+                                            {...student}
+                                        />
 
-                                                isFavorite={
-                                                    favorites.includes(
-                                                        student.id
-                                                    )
-                                                }
-
-                                                onFavoriteChange={
-                                                    handleFavoriteChange
-                                                }
-                                            />
-
-                                        )
-                                    )}
+                                    ))}
 
                                 </div>
 
@@ -374,14 +240,18 @@ function App() {
 
                         </section>
 
+
+                        <AddStudentForm />
+
                     </>
 
                 )}
 
             </main>
 
+
             <footer className="footer">
-                Student Dashboard | APWT Lab 02
+                Student Dashboard | APWT Lab 03
             </footer>
 
         </>

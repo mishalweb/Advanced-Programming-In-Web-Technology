@@ -1,17 +1,19 @@
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext'
 import './App.css'
 
-interface SearchBarProps {
-    query: string,
-    onSearch: (value: string) => void
-}
+export default function SearchBar() {
 
-export default function SearchBar({
-    query,
-    onSearch
-}: SearchBarProps) {
+    const context = useContext(StudentContext)
+
+    if (!context) {
+        throw new Error("StudentProvider is missing")
+    }
+
+    const { query, setQuery } = context
 
     return (
+
         <div className="searchBar">
 
             <input
@@ -20,15 +22,10 @@ export default function SearchBar({
                 placeholder="Search by name or major..."
                 value={query}
                 onChange={(event) =>
-                    onSearch(event.target.value)
+                    setQuery(event.target.value)
                 }
             />
 
         </div>
     )
-}
-
-SearchBar.propTypes = {
-    query: PropTypes.string.isRequired,
-    onSearch: PropTypes.func.isRequired
 }

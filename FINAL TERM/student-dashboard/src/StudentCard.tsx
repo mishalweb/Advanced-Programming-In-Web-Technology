@@ -1,21 +1,23 @@
-import { useState } from 'react'
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
+import { StudentContext } from './StudentContext'
+import type { Student } from './StudentContext'
+
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
+
+import nourin from './assets/students/nourin.webp'
+import surovy from './assets/students/surovy.webp'
+import maisha from './assets/students/maisha.jpg'
+import mishal from './assets/students/mishal.jpg'
+
 import './App.css'
 
-interface StudentCardProps {
-    name: string,
-    id: string,
-    avatar: string,
-    gpa: number,
-    major: string,
-    courses: string[],
-    isFavorite: boolean,
-    onFavoriteChange: (
-        id: string,
-        favorite: boolean
-    ) => void
+const avatarImages: Record<string, string> = {
+    nourin,
+    surovy,
+    maisha,
+    mishal
 }
 
 export default function StudentCard({
@@ -24,52 +26,78 @@ export default function StudentCard({
     avatar,
     gpa,
     major,
-    courses,
-    isFavorite,
-    onFavoriteChange
-}: StudentCardProps) {
+    courses
+}: Student) {
 
-    const [favorite, setFavorite] =
-        useState(isFavorite)
+    const context = useContext(StudentContext)
 
-    function toggleFavorite() {
+    if (!context) {
+        throw new Error("StudentProvider is missing")
+    }
 
-        const newFavorite = !favorite
+    const {
+        favorites,
+        toggleFavorite,
+        removeStudent
+    } = context
 
-        setFavorite(newFavorite)
+    const isFavorite = favorites.includes(id)
 
-        onFavoriteChange(id, newFavorite)
+    const avatarImage = avatarImages[avatar]
+
+    function handleRemove() {
+
+        const confirmed = window.confirm(
+            `Remove ${name} from the dashboard?`
+        )
+
+        if (confirmed) {
+            removeStudent(id)
+        }
     }
 
     return (
+
         <div className="studentCard">
 
             <button
                 type="button"
                 className={
-                    favorite
-                    ? "favoriteButton selected"
-                    : "favoriteButton"
+                    isFavorite
+                        ? "favoriteButton selected"
+                        : "favoriteButton"
                 }
-                onClick={toggleFavorite}
-                aria-pressed={favorite}
+                onClick={() => toggleFavorite(id)}
+                aria-pressed={isFavorite}
                 aria-label={
-                    favorite
-                    ? `Remove ${name} from favorites`
-                    : `Add ${name} to favorites`
-                }
-                title={
-                    favorite
-                    ? "Remove from favorites"
-                    : "Add to favorites"
+                    isFavorite
+                        ? `Remove ${name} from favorites`
+                        : `Add ${name} to favorites`
                 }
             >
-                {favorite ? "♥" : "♡"}
+                {isFavorite ? "♥" : "♡"}
             </button>
 
+
             <div className="studentAvatar">
-                <img src={avatar} alt={name} />
+
+                {avatarImage ? (
+
+                    <img
+                        src={avatarImage}
+                        alt={name}
+                    />
+
+                ) : (
+
+                    <span>
+                        {name.charAt(0).toUpperCase()}
+                    </span>
+
+                )}
+
             </div>
+
 
             <h2>{name}</h2>
 
@@ -81,6 +109,7 @@ export default function StudentCard({
                 label="CGPA"
                 value={gpa.toFixed(2)}
             />
+
 
             <h4>Enrolled Courses</h4>
 
@@ -96,7 +125,20 @@ export default function StudentCard({
 
                 ))}
 
+                {courses.length === 0 && (
+                    <p>No courses enrolled</p>
+                )}
+
             </div>
+
+
+            <button
+                type="button"
+                className="removeButton"
+                onClick={handleRemove}
+            >
+                Remove Student
+            </button>
 
         </div>
     )
@@ -111,9 +153,5 @@ StudentCard.propTypes = {
 
     courses: PropTypes.arrayOf(
         PropTypes.string.isRequired
-    ).isRequired,
-
-    isFavorite: PropTypes.bool.isRequired,
-
-    onFavoriteChange: PropTypes.func.isRequired
+    ).isRequired
 }

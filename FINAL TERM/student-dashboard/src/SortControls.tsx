@@ -1,19 +1,19 @@
-import PropTypes from 'prop-types'
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext'
 import './App.css'
 
-export type SortOption = "default" | "name" | "gpa"
+export default function SortControls() {
 
-interface SortControlsProps {
-    sortBy: SortOption,
-    onSort: (value: SortOption) => void
-}
+    const context = useContext(StudentContext)
 
-export default function SortControls({
-    sortBy,
-    onSort
-}: SortControlsProps) {
+    if (!context) {
+        throw new Error("StudentProvider is missing")
+    }
+
+    const { sortBy, setSortBy } = context
 
     return (
+
         <div className="sortControls">
 
             <button
@@ -21,7 +21,8 @@ export default function SortControls({
                 className={
                     sortBy === "default" ? "active" : ""
                 }
-                onClick={() => onSort("default")}
+                onClick={() => setSortBy("default")}
+                aria-pressed={sortBy === "default"}
             >
                 Default
             </button>
@@ -31,7 +32,8 @@ export default function SortControls({
                 className={
                     sortBy === "name" ? "active" : ""
                 }
-                onClick={() => onSort("name")}
+                onClick={() => setSortBy("name")}
+                aria-pressed={sortBy === "name"}
             >
                 Name (A-Z)
             </button>
@@ -41,21 +43,12 @@ export default function SortControls({
                 className={
                     sortBy === "gpa" ? "active" : ""
                 }
-                onClick={() => onSort("gpa")}
+                onClick={() => setSortBy("gpa")}
+                aria-pressed={sortBy === "gpa"}
             >
                 CGPA (High to Low)
             </button>
 
         </div>
     )
-}
-
-SortControls.propTypes = {
-    sortBy: PropTypes.oneOf([
-        "default",
-        "name",
-        "gpa"
-    ]).isRequired,
-
-    onSort: PropTypes.func.isRequired
 }

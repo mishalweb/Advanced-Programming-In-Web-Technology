@@ -1,19 +1,33 @@
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
+import { ThemeContext } from './ThemeContext'
+import { StudentContext } from './StudentContext'
 import './App.css'
 
 interface DashboardHeaderProps {
     title: string,
-    tagline: string,
-    favoriteCount: number
+    tagline: string
 }
 
 export default function DashboardHeader({
     title,
-    tagline,
-    favoriteCount
+    tagline
 }: DashboardHeaderProps) {
 
+    const themeContext = useContext(ThemeContext)
+
+    const studentContext = useContext(StudentContext)
+
+    if (!themeContext || !studentContext) {
+        throw new Error("Context provider is missing")
+    }
+
+    const { theme, toggleTheme } = themeContext
+
+    const { favorites } = studentContext
+
     return (
+
         <header className="dashboardHeader">
 
             <div>
@@ -35,9 +49,25 @@ export default function DashboardHeader({
                     Statistics
                 </a>
 
+                <a href="#addStudent">
+                    Add Student
+                </a>
+
                 <div className="favoriteCount">
-                    ♥ {favoriteCount} Favorites
+                    ♥ {favorites.length} Favorites
                 </div>
+
+                <button
+                    type="button"
+                    className="themeButton"
+                    onClick={toggleTheme}
+                    aria-pressed={theme === "dark"}
+                >
+                    {theme === "light"
+                        ? "☾ Dark Mode"
+                        : "☀ Light Mode"
+                    }
+                </button>
 
             </nav>
 
@@ -47,6 +77,5 @@ export default function DashboardHeader({
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-    favoriteCount: PropTypes.number.isRequired
+    tagline: PropTypes.string.isRequired
 }
