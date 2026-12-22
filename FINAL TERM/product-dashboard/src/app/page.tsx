@@ -1,7 +1,66 @@
+"use client"
+
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { products } from "@/data/products"
+import axios from "axios"
+import type { Product, ProductListResponse } from "@/types/product"
 
 export default function Home() {
+
+    const [products, setProducts] = useState<Product[]>([])
+    const [loading, setLoading] = useState<boolean>(true)
+    const [error, setError] = useState<string>("")
+
+    useEffect(() => {
+
+        const controller = new AbortController()
+
+        async function loadProducts() {
+
+            try {
+
+                const response = await axios.get<ProductListResponse>(
+                    `${process.env.NEXT_PUBLIC_API_URL}/products`,
+                    {
+                        signal: controller.signal
+                    }
+                )
+
+                setProducts(response.data.data)
+
+            } catch (error) {
+
+                if (axios.isCancel(error)) {
+                    return
+                }
+
+                if (axios.isAxiosError(error)) {
+                    setError(
+                        error.response?.data?.message ||
+                        "Unable to connect to the server."
+                    )
+                } else {
+                    setError("Something went wrong.")
+                }
+
+            } finally {
+
+                if (!controller.signal.aborted) {
+                    setLoading(false)
+                }
+
+            }
+        }
+
+        loadProducts()
+
+        return () => {
+            controller.abort()
+        }
+
+    }, [])
+
+    // Dashboard Statistics
 
     const totalProducts = products.length
 
@@ -18,17 +77,17 @@ export default function Home() {
 
             {/* Welcome Section */}
 
-            <div className="bg-[#1e3a5f] rounded-2xl p-8 md:p-12 mb-8">
+            <section className="bg-[#1e3a5f] text-white rounded-2xl p-8 md:p-12 mb-8">
 
                 <p className="text-blue-200 text-sm font-semibold mb-3">
                     INVENTORY MANAGEMENT
                 </p>
 
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                <h1 className="text-3xl md:text-4xl font-bold mb-4">
                     Welcome to StockFlow
                 </h1>
 
-                <p className="text-slate-300 mb-7">
+                <p className="text-slate-200 mb-7">
                     Track your products, monitor stock levels and
                     manage your inventory in one place.
                 </p>
@@ -40,152 +99,244 @@ export default function Home() {
                     Explore Products →
                 </Link>
 
-            </div>
+            </section>
 
-            {/* Statistics Section */}
+            {/* Dashboard Overview */}
 
-            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+            <h2 className="text-2xl font-bold text-slate-800 mb-6">
                 Dashboard Overview
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {/* Loading State */}
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
+            {
+                loading && (
+                    <div className="text-center py-16">
+                        <p className="text-xl font-semibold text-[#1e3a5f]">
+                            Loading dashboard...
+                        </p>
+                    </div>
+                )
+            }
 
-                    <p className="text-slate-500 font-medium">
-                        Total Products
-                    </p>
+            {/* Error State */}
 
-                    <h2 className="text-4xl font-bold text-blue-600 my-3">
-                        {totalProducts}
-                    </h2>
+            {
+                error && (
+                    <div className="bg-red-50 border border-red-200 text-red-700 p-5 rounded-xl text-center">
+                        {error}
+                    </div>
+                )
+            }
 
-                    <p className="text-sm text-slate-500">
-                        All registered products
-                    </p>
+            {
+                !loading && !error && (
+                    <>
 
-                </div>
+                        {/* Statistics Cards */}
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-green-500">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
 
-                    <p className="text-slate-500 font-medium">
-                        Active Products
-                    </p>
+                            {/* Total Products */}
 
-                    <h2 className="text-4xl font-bold text-green-600 my-3">
-                        {activeProducts}
-                    </h2>
+                            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500">
 
-                    <p className="text-sm text-slate-500">
-                        Currently active products
-                    </p>
+                                <p className="text-slate-500 mb-3">
+                                    Total Products
+                                </p>
 
-                </div>
+                                <h2 className="text-4xl font-bold text-blue-600 mb-3">
+                                    {totalProducts}
+                                </h2>
 
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-purple-500">
+                                <p className="text-sm text-slate-500">
+                                    All registered products
+                                </p>
 
-                    <p className="text-slate-500 font-medium">
-                        Total Stock
-                    </p>
+                            </div>
 
-                    <h2 className="text-4xl font-bold text-purple-600 my-3">
-                        {totalStock}
-                    </h2>
+                            {/* Active Products */}
 
-                    <p className="text-sm text-slate-500">
-                        Total units in inventory
-                    </p>
+                            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-green-500">
 
-                </div>
+                                <p className="text-slate-500 mb-3">
+                                    Active Products
+                                </p>
 
-            </div>
+                                <h2 className="text-4xl font-bold text-green-600 mb-3">
+                                    {activeProducts}
+                                </h2>
 
-            {/* Inventory Table */}
+                                <p className="text-sm text-slate-500">
+                                    Currently active products
+                                </p>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            </div>
 
-                <div className="flex justify-between items-center p-6">
+                            {/* Total Stock */}
 
-                    <h2 className="text-xl font-bold text-slate-800">
-                        Inventory Overview
-                    </h2>
+                            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-purple-500">
 
-                    <Link
-                        href="/products"
-                        className="text-blue-600 text-sm font-semibold hover:underline"
-                    >
-                        View All →
-                    </Link>
+                                <p className="text-slate-500 mb-3">
+                                    Total Stock
+                                </p>
 
-                </div>
+                                <h2 className="text-4xl font-bold text-purple-600 mb-3">
+                                    {totalStock}
+                                </h2>
 
-                <div className="overflow-x-auto">
+                                <p className="text-sm text-slate-500">
+                                    Total units in inventory
+                                </p>
 
-                    <table className="w-full text-left whitespace-nowrap">
+                            </div>
 
-                        <thead className="bg-slate-100 text-slate-600 text-sm">
+                        </div>
 
-                            <tr>
-                                <th className="px-6 py-4">Product Name</th>
-                                <th className="px-6 py-4">Category</th>
-                                <th className="px-6 py-4">Price</th>
-                                <th className="px-6 py-4">Stock</th>
-                                <th className="px-6 py-4">Status</th>
-                            </tr>
+                        {/* Inventory Overview */}
 
-                        </thead>
+                        <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
 
-                        <tbody>
+                            <div className="flex flex-wrap justify-between items-center gap-3 p-6 border-b border-slate-200">
+
+                                <h2 className="text-xl font-bold text-slate-800">
+                                    Inventory Overview
+                                </h2>
+
+                                <Link
+                                    href="/products"
+                                    className="text-blue-600 font-semibold hover:underline"
+                                >
+                                    View All Products →
+                                </Link>
+
+                            </div>
+
+                            {/* Empty State */}
 
                             {
-                                products.map((product) => (
+                                products.length === 0 && (
+                                    <div className="text-center p-12">
 
-                                    <tr
-                                        key={product.id}
-                                        className="border-t border-slate-100 hover:bg-slate-50 transition"
-                                    >
+                                        <h2 className="text-xl font-bold text-slate-700">
+                                            No products yet
+                                        </h2>
 
-                                        <td className="px-6 py-4 font-semibold text-slate-800">
-                                            {product.name}
-                                        </td>
+                                        <p className="text-slate-500 mt-2">
+                                            Your inventory is currently empty.
+                                        </p>
 
-                                        <td className="px-6 py-4 text-slate-500">
-                                            {product.category}
-                                        </td>
-
-                                        <td className="px-6 py-4 font-medium">
-                                            ${Number(product.price).toFixed(2)}
-                                        </td>
-
-                                        <td className="px-6 py-4">
-                                            {product.stock} units
-                                        </td>
-
-                                        <td className="px-6 py-4">
-
-                                            <span className={
-                                                product.isActive
-                                                ? "bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold"
-                                                : "bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold"
-                                            }>
-                                                {product.isActive
-                                                    ? "Active"
-                                                    : "Inactive"}
-                                            </span>
-
-                                        </td>
-
-                                    </tr>
-                                ))
+                                    </div>
+                                )
                             }
 
-                        </tbody>
+                            {/* Product Table */}
 
-                    </table>
+                            {
+                                products.length > 0 && (
 
-                </div>
+                                    <div className="overflow-x-auto">
 
-            </div>
+                                        <table className="w-full text-left whitespace-nowrap">
+
+                                            <thead className="bg-slate-50 text-slate-600">
+
+                                                <tr>
+
+                                                    <th className="px-6 py-4">
+                                                        Product Name
+                                                    </th>
+
+                                                    <th className="px-6 py-4">
+                                                        Category
+                                                    </th>
+
+                                                    <th className="px-6 py-4">
+                                                        Price
+                                                    </th>
+
+                                                    <th className="px-6 py-4">
+                                                        Stock
+                                                    </th>
+
+                                                    <th className="px-6 py-4">
+                                                        Status
+                                                    </th>
+
+                                                </tr>
+
+                                            </thead>
+
+                                            <tbody>
+
+                                                {
+                                                    products.map((product) => (
+
+                                                        <tr
+                                                            key={product.id}
+                                                            className="border-t border-slate-100 hover:bg-slate-50 transition"
+                                                        >
+
+                                                            <td className="px-6 py-5">
+
+                                                                <Link
+                                                                    href={`/products/${product.id}`}
+                                                                    className="font-semibold text-[#1e3a5f] hover:text-blue-600"
+                                                                >
+                                                                    {product.name}
+                                                                </Link>
+
+                                                            </td>
+
+                                                            <td className="px-6 py-5 text-slate-600">
+                                                                {product.category}
+                                                            </td>
+
+                                                            <td className="px-6 py-5 font-semibold text-slate-700">
+                                                                ${Number(product.price).toFixed(2)}
+                                                            </td>
+
+                                                            <td className="px-6 py-5 text-slate-600">
+                                                                {product.stock}
+                                                            </td>
+
+                                                            <td className="px-6 py-5">
+
+                                                                <span className={
+                                                                    product.isActive
+                                                                    ? "bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold"
+                                                                    : "bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold"
+                                                                }>
+
+                                                                    {
+                                                                        product.isActive
+                                                                        ? "Active"
+                                                                        : "Inactive"
+                                                                    }
+
+                                                                </span>
+
+                                                            </td>
+
+                                                        </tr>
+
+                                                    ))
+                                                }
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+
+                                )
+                            }
+
+                        </section>
+
+                    </>
+                )
+            }
 
         </main>
     )

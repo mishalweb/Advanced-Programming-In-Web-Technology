@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import "./globals.css"
 import Navbar from "@/custom_components/Navbar"
@@ -14,7 +15,11 @@ export default function RootLayout({ children }: {
         <html lang="en">
             <body>
 
-                <Navbar />
+               <Suspense fallback={
+    <div className="h-19 bg-[#1e3a5f]" />
+}>
+    <Navbar />
+</Suspense>
 
                 {children}
 
