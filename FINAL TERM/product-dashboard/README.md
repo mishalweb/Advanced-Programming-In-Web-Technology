@@ -1,6 +1,6 @@
 # 📦 StockFlow — Product Inventory Management
 
-![Version](https://img.shields.io/badge/Version-2.0-1e3a5f)
+![Version](https://img.shields.io/badge/Version-2.1-1e3a5f)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -9,6 +9,11 @@
 StockFlow helps users track stock, search by product name, filter by category and manage products. The Next.js dashboard uses Axios to call a NestJS API backed by PostgreSQL and TypeORM.
 
 ![StockFlow dashboard with six products and 100 units](screenshots/v2.0/home.webp)
+
+## What changed in v2.1
+
+- [About StockFlow](screenshots/v2.1/about.webp) follows a stock update from the dashboard through the API to PostgreSQL and lists the full technology stack.
+- [Help and FAQs](screenshots/v2.1/help.webp) answers ten questions about finding and managing products, calculating stock and troubleshooting errors.
 
 ## What changed in v2.0
 
@@ -67,7 +72,7 @@ npm run dev
 
 Open [StockFlow](http://localhost:3000). For a production preview, stop the frontend development server and run `npm run lint`, `npm run build` and `npm start` in order.
 
-## Pages and screenshots
+## Pages and screenshots from v2.0
 
 The examples show different moments during testing. Quick Update temporarily changed the iPhone price and stock. The status example shows the restored values.
 

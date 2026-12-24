@@ -9,7 +9,11 @@ export default function About() {
         "TypeScript",
         "Tailwind CSS",
         "CSS Modules",
-        "App Router"
+        "App Router",
+        "Axios",
+        "NestJS",
+        "TypeORM",
+        "PostgreSQL"
     ]
 
     return (
@@ -36,11 +40,9 @@ export default function About() {
                     </h2>
 
                     <p className="text-slate-600 leading-8 mb-5">
-                        StockFlow is a product inventory management
-                        application designed to help users organize
-                        products, monitor stock levels and track
-                        product availability through a simple and
-                        user-friendly dashboard.
+                        StockFlow helps you track the items in your inventory.
+                        The dashboard shows how many products are active and
+                        how many units you have across all categories.
                     </p>
 
                     <p className="text-slate-600 leading-8 mb-8">
@@ -56,14 +58,24 @@ export default function About() {
 
                     <ul className="space-y-3 text-slate-600 mb-8">
 
-                        <li>✓ Dynamic Inventory Dashboard</li>
-                        <li>✓ Product Listing</li>
-                        <li>✓ Product Details</li>
-                        <li>✓ Stock Monitoring</li>
-                        <li>✓ Product Status Tracking</li>
-                        <li>✓ Responsive User Interface</li>
+                        <li>✓ Search by product name or browse by category.</li>
+                        <li>✓ Add products and edit their details.</li>
+                        <li>✓ Update prices and stock from the details page.</li>
+                        <li>✓ Activate or deactivate products while keeping their records.</li>
+                        <li>✓ Review the product name before confirming deletion.</li>
 
                     </ul>
+
+                    <h2 className="text-xl font-bold text-[#1e3a5f] mb-4">
+                        How StockFlow saves changes
+                    </h2>
+
+                    <p className="text-slate-600 leading-8 mb-8">
+                        When you update a stock quantity, the Next.js dashboard
+                        sends the change to the NestJS REST API through Axios.
+                        The API validates the quantity and uses TypeORM to save
+                        it in PostgreSQL. The dashboard then displays the saved value.
+                    </p>
 
                     <h2 className="text-xl font-bold text-[#1e3a5f] mb-4">
                         Technologies Used

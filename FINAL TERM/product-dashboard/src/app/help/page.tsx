@@ -5,43 +5,53 @@ export default function Help() {
     const faqs = [
         {
             id: 1,
-            question: "What is StockFlow?",
-            answer: "StockFlow is a product inventory management application that helps users monitor products, stock levels and product availability."
+            question: "How do I find a product?",
+            answer: "Open Products, enter part of the name and select Search. For example, searching for “phone” finds “iPhone 15 Pro”. Select Reset to see all products again."
         },
         {
             id: 2,
-            question: "How can I view all products?",
-            answer: "Click Products in the navigation bar to browse all available products."
+            question: "How do I browse a category?",
+            answer: "On Products, choose a category such as Electronics. The category page lists all products in that category, even if you searched for a name first. Select Back to Products to return."
         },
         {
             id: 3,
-            question: "How can I view product details?",
-            answer: "Click the View Details button on any product card to see its complete information."
+            question: "How do I add a product?",
+            answer: "Select + Add Product on the Products page. Enter a name, a price greater than zero and a category. If you enter stock, use a whole number of zero or more. Select Add Product to save."
         },
         {
             id: 4,
-            question: "What does Active mean?",
-            answer: "An active product is currently enabled in the inventory system."
+            question: "How do I edit an existing product?",
+            answer: "Select View Details on the product card, then Edit Product. Review the prefilled fields, make your changes and select Save Changes."
         },
         {
             id: 5,
-            question: "What does Inactive mean?",
-            answer: "An inactive product is currently disabled but remains stored in the inventory."
+            question: "Can I update just the price or stock?",
+            answer: "Open View Details and scroll to Quick Update. Change the price, stock quantity or both, then select Update Product. Reset discards unsaved changes."
         },
         {
             id: 6,
-            question: "How is total stock calculated?",
-            answer: "Total stock is calculated by adding the stock quantities of all registered products."
+            question: "What happens when I deactivate a product?",
+            answer: "Deactivate marks the product as inactive and keeps its record and stock quantity. Select Activate to enable it again. An active product can still have zero units in stock."
         },
         {
             id: 7,
-            question: "Can I add or edit products?",
-            answer: "The current version supports viewing products. Product creation, editing and deletion are planned for the next version."
+            question: "How do I delete a product?",
+            answer: "On the Products page, select Delete Product and check the name in the confirmation dialog. Cancel keeps the product. OK permanently deletes it. To keep the record for later, use Deactivate."
         },
         {
             id: 8,
-            question: "Why am I seeing a 404 page?",
-            answer: "A 404 page appears when the requested product or page does not exist."
+            question: "How is total stock calculated?",
+            answer: "The dashboard adds the stock quantities of all products, including inactive ones. For example, 12 units of one product and 8 of another add up to 20 units."
+        },
+        {
+            id: 9,
+            question: "Why do I see Product Unavailable or a 404 page?",
+            answer: "If Product Unavailable says the ID was not found, return to Products and check the current list. A Page Not Found screen means the URL does not match a page. Use Back to Home or Browse Products."
+        },
+        {
+            id: 10,
+            question: "What if StockFlow cannot connect to the server?",
+            answer: "Refresh the page. If you run StockFlow locally, check that PostgreSQL and the NestJS API are running and that the dashboard uses the correct API address."
         }
     ]
 
@@ -93,7 +103,7 @@ export default function Help() {
                     </h2>
 
                     <p className="text-sm text-slate-500">
-                        Explore product information.
+                        Search, add or edit products.
                     </p>
                 </Link>
 
@@ -132,7 +142,7 @@ export default function Help() {
 
                                 {faq.question}
 
-                                <span className="text-2xl text-blue-600 group-open:rotate-45 transition-transform">
+                                <span aria-hidden="true" className="text-2xl text-blue-600 group-open:rotate-45 transition-transform">
                                     +
                                 </span>
 
